@@ -1,6 +1,6 @@
 /* Shared API helper — used by all client pages */
 
-const API = '/api';
+const API = 'https://sport-api-z731.onrender.com/api';
 
 async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem('userToken');

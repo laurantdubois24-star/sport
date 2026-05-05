@@ -20,12 +20,15 @@ function toggleSidebar() {
   document.getElementById('sidebar')?.classList.toggle('open');
 }
 
+const API_BASE = 'https://sport-api-z731.onrender.com';
+
 // Generic fetch wrapper with admin bearer token
 async function adminFetch(url, options = {}, withAuth = true) {
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
   if (withAuth) headers['Authorization'] = `Bearer ${getAdminToken()}`;
 
-  const res  = await fetch(url, { ...options, headers });
+  const fullUrl = url.startsWith('http') ? url : API_BASE + url;
+  const res  = await fetch(fullUrl, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
   return data;

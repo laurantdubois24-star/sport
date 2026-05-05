@@ -7,7 +7,14 @@ const app = express();
 const db  = require('./db');
 
 // ── Middleware ──────────────────────────────────────────────────────────────
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://ridemax.shop',
+    'https://www.ridemax.shop',
+    'http://localhost:5000',
+  ],
+  credentials: true,
+}));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 

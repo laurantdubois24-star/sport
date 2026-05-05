@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="Demande de Devis – ISantas" />
+  <meta property="og:description" content="Obtenez un devis gratuit et personnalisé pour l'équipement de votre club : maillots, shorts, vestes et accessoires en quantité." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/devis.html" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Demande de Devis – ISantas" />
+  <meta name="twitter:description" content="Obtenez un devis gratuit et personnalisé pour l'équipement de votre club : maillots, shorts, vestes et accessoires en quantité." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Obtenez un devis gratuit et personnalisé pour l'équipement de votre club : maillots, shorts, vestes et accessoires en quantité." />
+<title>Devis en ligne – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="devis.html" class="header-action" style="color:var(--primary)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="devis.html" class="active">DEVIS</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── Contenu ── -->
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title">Demande de devis</h1>
+      <p class="page-subtitle">Équipez votre club ou collectivité — obtenez un devis personnalisé sous 24h.</p>
+
+      <!-- Avantages -->
+      <div class="devis-avantages">
+        <div class="avantage-item">
+          <span class="avantage-icon">🏆</span>
+          <strong>+500 clubs équipés</strong>
+          <p>Nous connaissons les besoins des clubs sportifs</p>
+        </div>
+        <div class="avantage-item">
+          <span class="avantage-icon">💸</span>
+          <strong>Prix compétitifs</strong>
+          <p>Tarifs dégressifs à partir de 10 unités</p>
+        </div>
+        <div class="avantage-item">
+          <span class="avantage-icon">🎨</span>
+          <strong>Personnalisation</strong>
+          <p>Flocage, broderie, impression sur mesure</p>
+        </div>
+        <div class="avantage-item">
+          <span class="avantage-icon">🚚</span>
+          <strong>Livraison mondiale</strong>
+          <p>Expédition partout dans le monde</p>
+        </div>
+      </div>
+
+      <div class="checkout-layout">
+        <div class="checkout-form-wrap">
+          <h2>Votre demande</h2>
+          <form id="devisForm" class="checkout-form" onsubmit="sendDevis(event)">
+
+            <!-- Infos contact -->
+            <fieldset class="form-fieldset">
+              <legend>Vos coordonnées</legend>
+              <div class="form-group">
+                <label for="dName">Nom / Structure *</label>
+                <input type="text" id="dName" placeholder="Club Sportif de Yaoundé" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dPhone">WhatsApp / Tél. *</label>
+                  <input type="tel" id="dPhone" placeholder="+237 6 XX XX XX XX" required />
+                </div>
+                <div class="form-group">
+                  <label for="dEmail">Email</label>
+                  <input type="email" id="dEmail" placeholder="club@exemple.com" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dVille">Ville *</label>
+                  <select id="dVille" class="select" required>
+                    <option value="">-- Choisir une ville --</option>
+                    <optgroup label="Grand Sud">
+                      <option>Yaoundé</option>
+                      <option>Douala</option>
+                      <option>Kribi</option>
+                      <option>Edéa</option>
+                      <option>Sangmélima</option>
+                      <option>Ebolowa</option>
+                    </optgroup>
+                    <optgroup label="Ouest / Nord-Ouest">
+                      <option>Bafoussam</option>
+                      <option>Bamenda</option>
+                      <option>Foumban</option>
+                      <option>Dschang</option>
+                      <option>Nkongsamba</option>
+                      <option>Mbouda</option>
+                    </optgroup>
+                    <optgroup label="Littoral / Sud-Ouest">
+                      <option>Limbé</option>
+                      <option>Buea</option>
+                      <option>Kumba</option>
+                      <option>Loum</option>
+                    </optgroup>
+                    <optgroup label="Grand Nord">
+                      <option>Garoua</option>
+                      <option>Maroua</option>
+                      <option>Ngaoundéré</option>
+                      <option>Guider</option>
+                      <option>Meiganga</option>
+                    </optgroup>
+                    <optgroup label="Est / Adamaoua">
+                      <option>Bertoua</option>
+                      <option>Batouri</option>
+                      <option>Abong-Mbang</option>
+                    </optgroup>
+                    <option value="Autre">Autre ville</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dRegion">Région</label>
+                  <select id="dRegion" class="select">
+                    <option value="">-- Optionnel --</option>
+                    <option>Centre</option>
+                    <option>Littoral</option>
+                    <option>Ouest</option>
+                    <option>Nord-Ouest</option>
+                    <option>Sud-Ouest</option>
+                    <option>Nord</option>
+                    <option>Extrême-Nord</option>
+                    <option>Adamaoua</option>
+                    <option>Est</option>
+                    <option>Sud</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Détail commande -->
+            <fieldset class="form-fieldset">
+              <legend>Détail de votre besoin</legend>
+              <div class="form-group">
+                <label for="dSport">Sport / Discipline *</label>
+                <select id="dSport" class="select" required>
+                  <option value="">-- Choisir --</option>
+                  <option>Football</option>
+                  <option>Basketball</option>
+                  <option>Handball</option>
+                  <option>Rugby</option>
+                  <option>Volleyball</option>
+                  <option>Tennis</option>
+                  <option>Natation</option>
+                  <option>Athlétisme</option>
+                  <option>Arts martiaux</option>
+                  <option>Multi-sports</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dQty">Quantité estimée *</label>
+                  <input type="number" id="dQty" placeholder="15" min="1" required />
+                </div>
+                <div class="form-group">
+                  <label for="dBudget">Budget indicatif (FCFA)</label>
+                  <input type="text" id="dBudget" placeholder="50 000 – 200 000 FCFA" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dProducts">Produits souhaités *</label>
+                <textarea id="dProducts" rows="3"
+                  placeholder="Ex : 15 maillots domicile taille M, 15 shorts, 2 ensembles gardien…" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="dPerso">Personnalisation souhaitée</label>
+                <textarea id="dPerso" rows="2"
+                  placeholder="Ex : logo club brodé sur poitrine, numéros floqués au dos, nom des joueurs…"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="dDate">Date de livraison souhaitée</label>
+                <input type="date" id="dDate" />
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
+              💬 Envoyer le devis via WhatsApp
+            </button>
+            <p class="checkout-note">
+              Votre demande sera envoyée directement à notre équipe via WhatsApp pour un traitement rapide.
+            </p>
+          </form>
+        </div>
+
+        <!-- Résumé -->
+        <aside class="checkout-summary">
+          <h2>Pourquoi nous choisir ?</h2>
+          <ul class="devis-list">
+            <li>✅ Réponse sous 24h ouvrées</li>
+            <li>✅ Devis gratuit et sans engagement</li>
+            <li>✅ Tarifs dégressifs dès 10 pièces</li>
+            <li>✅ Échantillons disponibles sur demande</li>
+            <li>✅ Suivi personnalisé par un conseiller</li>
+            <li>✅ Fabricants certifiés (ISO, FIFA, FIBA…)</li>
+          </ul>
+          <div class="summary-divider"></div>
+          <h2 style="margin-top:0">Télécharger nos catalogues</h2>
+          <p style="font-size:.9rem;color:var(--text-light)">
+            Parcourez nos collections avant de faire votre demande.
+          </p>
+          <a href="products.html" class="btn btn-outline btn-block mt-1">Voir tous les produits</a>
+          <a href="contact.html" class="btn btn-outline btn-block mt-1">Nous appeler directement</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch(){
+      const q = document.getElementById('searchBar').value.trim();
+      if(q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    function showToast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + (ok ? 'toast-success' : 'toast-error') + ' show';
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    async function sendDevis(e) {
+      e.preventDefault();
+      let phone = '';
+      try {
+        const s = await apiFetch('/api/settings');
+        phone = (s.whatsappNumber || '').replace(/\D/g, '');
+      } catch(_) {}
+
+      const name     = document.getElementById('dName').value.trim();
+      const dPhone   = document.getElementById('dPhone').value.trim();
+      const email    = document.getElementById('dEmail').value.trim();
+      const ville    = document.getElementById('dVille').value;
+      const region   = document.getElementById('dRegion').value;
+      const sport    = document.getElementById('dSport').value;
+      const qty      = document.getElementById('dQty').value;
+      const budget   = document.getElementById('dBudget').value.trim();
+      const products = document.getElementById('dProducts').value.trim();
+      const perso    = document.getElementById('dPerso').value.trim();
+      const date     = document.getElementById('dDate').value;
+
+      let text = `*Demande de devis – ISantas Cameroun*\n\n`;
+      text += `👤 Nom / Structure : ${name}\n`;
+      text += `📞 Téléphone : ${dPhone}\n`;
+      if (email) text += `📧 Email : ${email}\n`;
+      text += `📍 Ville : ${ville}${region ? ' (' + region + ')' : ''}\n`;
+      text += `⚽ Sport : ${sport}\n`;
+      text += `📦 Quantité : ${qty}\n`;
+      if (budget) text += `💰 Budget : ${budget}\n`;
+      text += `\n*Produits souhaités :*\n${products}\n`;
+      if (perso) text += `\n*Personnalisation :*\n${perso}\n`;
+      if (date) text += `\n📅 Livraison souhaitée : ${date}\n`;
+
+      if (phone) {
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+        showToast('Demande envoyée via WhatsApp !');
+        e.target.reset();
+      } else {
+        showToast('Numéro WhatsApp non configuré.', false);
+      }
+    }
+  </script>
+</body>
+</html>
+
+

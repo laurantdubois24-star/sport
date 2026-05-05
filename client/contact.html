@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="Contactez-nous – ISantas" />
+  <meta property="og:description" content="Une question ou un projet d'équipement ? Contactez l'équipe ISantas par téléphone, email ou WhatsApp. Réponse rapide garantie." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/contact.html" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Contactez-nous – ISantas" />
+  <meta name="twitter:description" content="Une question ou un projet d'équipement ? Contactez l'équipe ISantas par téléphone, email ou WhatsApp. Réponse rapide garantie." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Une question ou un projet d'équipement ? Contactez l'équipe ISantas par téléphone, email ou WhatsApp. Réponse rapide garantie." />
+<title>Contact – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="devis.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="devis.html">DEVIS</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html" class="active">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── Contenu ── -->
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title">Contactez-nous</h1>
+
+      <div class="contact-layout">
+
+        <!-- Formulaire -->
+        <div class="contact-form-wrap">
+          <h2>Envoyez-nous un message</h2>
+          <form id="contactForm" class="checkout-form" onsubmit="sendContact(event)">
+            <div class="form-group">
+              <label for="cName">Nom complet *</label>
+              <input type="text" id="cName" placeholder="Jean Dupont" required />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email *</label>
+              <input type="email" id="cEmail" placeholder="jean@exemple.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cPhone">Téléphone / WhatsApp</label>
+              <input type="tel" id="cPhone" placeholder="+237 6 XX XX XX XX" />
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Sujet *</label>
+              <select id="cSubject" class="select" required>
+                <option value="">-- Choisir un sujet --</option>
+                <option>Demande de devis</option>
+                <option>Question sur une commande</option>
+                <option>Renseignement produit</option>
+                <option>Personnalisation / flocage</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Message *</label>
+              <textarea id="cMsg" rows="5" placeholder="Décrivez votre demande…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              Envoyer le message
+            </button>
+          </form>
+        </div>
+
+        <!-- Infos contact -->
+        <aside class="contact-info">
+          <h2>Nos coordonnées</h2>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>WhatsApp / Téléphone</strong>
+              <p id="contactPhone">Chargement…</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <p>contact@isantas.com</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Horaires</strong>
+              <p>Lun – Ven : 9h – 18h</p>
+              <p>Sam : 9h – 13h</p>
+            </div>
+          </div>
+
+          <a id="whatsappBtn" href="#" class="btn btn-whatsapp btn-block mt-1" target="_blank" rel="noopener">
+            💬 Discuter sur WhatsApp
+          </a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch(){
+      const q = document.getElementById('searchBar').value.trim();
+      if(q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    async function loadContactInfo() {
+      try {
+        const s = await apiFetch('/api/settings');
+        const num = s.whatsappNumber || '';
+        document.getElementById('contactPhone').textContent = num || 'Contactez-nous par email';
+        const clean = num.replace(/\D/g, '');
+        if (clean) {
+          document.getElementById('whatsappBtn').href =
+            'https://wa.me/' + clean + '?text=' + encodeURIComponent('Bonjour, je souhaite obtenir des informations.');
+        }
+      } catch(e) {}
+    }
+
+    function showToast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + (ok ? 'toast-success' : 'toast-error') + ' show';
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function sendContact(e) {
+      e.preventDefault();
+      const name    = document.getElementById('cName').value.trim();
+      const subject = document.getElementById('cSubject').value;
+      const msg     = document.getElementById('cMsg').value.trim();
+      const phone   = document.getElementById('contactPhone').textContent;
+      const clean   = phone.replace(/\D/g, '');
+      const text    = `Bonjour ISantas,\n\nNom : ${name}\nSujet : ${subject}\n\n${msg}`;
+      if (clean) {
+        window.open('https://wa.me/' + clean + '?text=' + encodeURIComponent(text), '_blank');
+      }
+      showToast('Message envoyé via WhatsApp !');
+      e.target.reset();
+    }
+
+    loadContactInfo();
+  </script>
+</body>
+</html>
+
+

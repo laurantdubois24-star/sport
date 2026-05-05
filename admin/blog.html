@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog – ISantas Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    /* ── Overlay ── */
+    .bl-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 900;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+    .bl-overlay.open { display: flex; }
+
+    /* ── Boîte principale ── */
+    .bl-box {
+      background: #fff;
+      border-radius: 14px;
+      width: min(980px, 100%);
+      box-shadow: 0 12px 48px rgba(0,0,0,.28);
+      margin: auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* En-tête */
+    .bl-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px;
+      background: #0D2B3E; color: #fff;
+      flex-shrink: 0;
+    }
+    .bl-head h2 { font-size: 1.05rem; font-weight: 700; }
+    .bl-close {
+      background: rgba(255,255,255,.15); border: none; color: #fff;
+      font-size: 1.1rem; cursor: pointer; width: 30px; height: 30px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .bl-close:hover { background: rgba(255,255,255,.3); }
+
+    /* Corps 2 colonnes */
+    .bl-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+    }
+
+    /* Colonne principale */
+    .bl-main {
+      padding: 24px;
+      border-right: 1px solid #D0E6EF;
+    }
+
+    /* Colonne latérale */
+    .bl-side {
+      padding: 24px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Champs communs */
+    .bl-field { margin-bottom: 18px; }
+    .bl-field:last-child { margin-bottom: 0; }
+    .bl-field label {
+      display: block; font-size: .85rem;
+      font-weight: 700; color: #1A2D3A; margin-bottom: 7px;
+    }
+    .bl-field input,
+    .bl-field select,
+    .bl-field textarea {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid #D0E6EF; border-radius: 8px;
+      font-size: .93rem; background: #fff;
+      transition: border-color .2s;
+    }
+    .bl-field input:focus,
+    .bl-field select:focus,
+    .bl-field textarea:focus {
+      outline: none; border-color: #2FA4C7;
+      box-shadow: 0 0 0 3px rgba(47,164,199,.15);
+    }
+    .bl-field textarea { resize: vertical; font-family: inherit; }
+
+    /* Titre de section */
+    .bl-section {
+      font-size: .68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: #4A6070; margin-bottom: 14px;
+      padding-bottom: 8px; border-bottom: 1px solid #D0E6EF;
+    }
+
+    /* Toggle publié / brouillon */
+    .bl-status-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .bl-status-btn {
+      padding: 9px; border: 2px solid #D0E6EF; border-radius: 8px;
+      background: #fff; cursor: pointer; text-align: center;
+      font-size: .82rem; font-weight: 700; transition: all .2s;
+      color: #4A6070;
+    }
+    .bl-status-btn:hover { border-color: #2FA4C7; }
+    .bl-status-btn.active-draft {
+      border-color: #D97706; background: #FFFBEB; color: #92400E;
+    }
+    .bl-status-btn.active-pub {
+      border-color: #16A34A; background: #F0FDF4; color: #166534;
+    }
+
+    /* Image preview */
+    .bl-img-box {
+      width: 100%; aspect-ratio: 16/9;
+      border: 2px dashed #D0E6EF; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; overflow: hidden;
+      position: relative;
+    }
+    .bl-img-box img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 8px;
+    }
+    .bl-img-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px; color: #9CA3AF;
+      pointer-events: none;
+    }
+    .bl-img-placeholder span { font-size: 2rem; }
+    .bl-img-placeholder p { font-size: .78rem; margin: 0; }
+    .bl-img-status {
+      font-size: .75rem; color: #4A6070;
+      margin-top: 6px; word-break: break-all; min-height: 16px;
+    }
+
+    /* Catégorie couleur */
+    .bl-cat-preview {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: .78rem; font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Erreur */
+    .bl-error {
+      background: #FEE2E2; color: #991B1B;
+      border: 1px solid #FECACA; border-radius: 8px;
+      padding: 10px 14px; font-size: .88rem;
+      margin: 0 24px 12px; display: none;
+    }
+
+    /* Pied */
+    .bl-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+      padding: 14px 24px; border-top: 1px solid #D0E6EF;
+      background: #f8fafc; flex-shrink: 0;
+    }
+    .bl-foot-info { font-size: .8rem; color: #4A6070; }
+    .bl-foot-actions { display: flex; gap: 10px; }
+
+    /* ── Modal suppression ── */
+    .bl-del-box {
+      background: #fff; border-radius: 14px;
+      width: min(400px, 100%);
+      box-shadow: 0 12px 48px rgba(0,0,0,.28);
+      overflow: hidden; margin: auto;
+    }
+    .bl-del-head {
+      padding: 18px 24px; background: #DC2626; color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .bl-del-head h2 { font-size: 1rem; font-weight: 700; }
+    .bl-del-body { padding: 20px 24px; color: #1A2D3A; line-height: 1.6; }
+    .bl-del-foot {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 14px 24px; border-top: 1px solid #D0E6EF; background: #f8fafc;
+    }
+
+    @media (max-width: 700px) {
+      .bl-body { grid-template-columns: 1fr; }
+      .bl-side { border-top: 1px solid #D0E6EF; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="/"><img src="/images/logo.png" alt="ISantas" /></a></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Tableau de bord</a>
+      <a href="products.html">📦 Produits</a>
+      <a href="orders.html">🧾 Commandes</a>
+      <a href="users.html">👥 Utilisateurs</a>
+      <a href="blog.html" class="active">📝 Blog</a>
+      <a href="settings.html">⚙️ Paramètres</a>
+    </nav>
+    <button class="sidebar-logout" onclick="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 class="admin-page-title">Blog</h1>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span id="blogCount" style="font-size:.88rem;color:#4A6070"></span>
+        <button class="btn btn-primary btn-sm" onclick="openBlogModal()">+ Nouvel article</button>
+      </div>
+    </div>
+
+    <div style="padding:24px 28px">
+
+      <!-- Filtres -->
+      <div class="filter-row" style="margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <select id="statusFilter" class="select" onchange="filterPosts()">
+          <option value="">Tous les articles</option>
+          <option value="published">✅ Publiés</option>
+          <option value="draft">📄 Brouillons</option>
+        </select>
+        <select id="catFilter" class="select" onchange="filterPosts()">
+          <option value="">Toutes les catégories</option>
+          <option value="Actualités">Actualités</option>
+          <option value="Équipement">Équipement</option>
+          <option value="Personnalisation">Personnalisation</option>
+          <option value="Conseils">Conseils</option>
+          <option value="CAN 2024">CAN 2024</option>
+          <option value="Partenariats">Partenariats</option>
+        </select>
+        <input type="text" id="searchInput" class="search-input"
+               placeholder="Rechercher un titre…"
+               oninput="filterPosts()" style="max-width:280px" />
+      </div>
+
+      <!-- Tableau -->
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:70px">Image</th>
+              <th>Titre</th>
+              <th>Catégorie</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th style="width:140px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="blogBody">
+            <tr><td colspan="6" class="text-center" style="padding:32px;color:#888">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal — Éditeur d'article
+════════════════════════════════════════════ -->
+<div class="bl-overlay" id="blOverlay">
+  <div class="bl-box">
+
+    <!-- En-tête -->
+    <div class="bl-head">
+      <h2 id="blTitle">✍️ Nouvel article</h2>
+      <button class="bl-close" onclick="closeBlogModal()">✕</button>
+    </div>
+
+    <!-- Corps : contenu | paramètres -->
+    <div class="bl-body">
+
+      <!-- Colonne principale -->
+      <div class="bl-main">
+        <div class="bl-section">Contenu de l'article</div>
+
+        <div class="bl-field">
+          <label>Titre de l'article *</label>
+          <input type="text" id="blPostTitle"
+                 placeholder="ex. Comment choisir les maillots de votre club ?" />
+        </div>
+
+        <div class="bl-field">
+          <label>Extrait <span style="font-weight:400;color:#4A6070;font-size:.8rem">— résumé affiché dans la liste</span></label>
+          <textarea id="blExcerpt" rows="3"
+            placeholder="Courte description affichée dans la liste des articles…"></textarea>
+        </div>
+
+        <div class="bl-field">
+          <label>Contenu complet</label>
+          <textarea id="blContent" rows="14"
+            placeholder="Rédigez le contenu complet de votre article ici…"
+            style="font-family:inherit;line-height:1.7"></textarea>
+        </div>
+      </div>
+
+      <!-- Colonne latérale -->
+      <div class="bl-side">
+
+        <!-- Statut -->
+        <div>
+          <div class="bl-section">Publication</div>
+          <div class="bl-status-row">
+            <button type="button" class="bl-status-btn active-draft"
+                    id="btnDraft" onclick="setStatus(0)">📄 Brouillon</button>
+            <button type="button" class="bl-status-btn"
+                    id="btnPublished" onclick="setStatus(1)">✅ Publier</button>
+          </div>
+          <input type="hidden" id="blPublished" value="0" />
+        </div>
+
+        <!-- Catégorie -->
+        <div>
+          <div class="bl-section">Catégorie</div>
+          <div class="bl-field" style="margin-bottom:8px">
+            <select id="blCat" onchange="updateCatPreview()">
+              <option value="Actualités">Actualités</option>
+              <option value="Équipement">Équipement</option>
+              <option value="Personnalisation">Personnalisation</option>
+              <option value="Conseils">Conseils</option>
+              <option value="CAN 2024">CAN 2024</option>
+              <option value="Partenariats">Partenariats</option>
+            </select>
+          </div>
+          <div id="blCatPreview" class="bl-cat-preview">Actualités</div>
+        </div>
+
+        <!-- Image -->
+        <div style="flex:1">
+          <div class="bl-section">Image à la une</div>
+
+          <div class="bl-img-box" id="blImgBox">
+            <img id="blImgPreview" src="" alt="" style="display:none" />
+            <div class="bl-img-placeholder" id="blImgPlaceholder">
+              <span>🖼️</span>
+              <p>Aucune image</p>
+            </div>
+          </div>
+          <div class="bl-img-status" id="blImgStatus"></div>
+
+          <div class="bl-field" style="margin-top:12px">
+            <label>Téléverser</label>
+            <input type="file" id="blFile" accept="image/*" onchange="blUpload(this)" />
+          </div>
+
+          <div class="bl-field">
+            <label>Ou coller une URL</label>
+            <input type="text" id="blImgUrl"
+                   placeholder="https://… ou /images/…"
+                   oninput="blSetImgUrl(this.value)" />
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /.bl-body -->
+
+    <div class="bl-error" id="blError"></div>
+
+    <!-- Pied -->
+    <div class="bl-foot">
+      <span class="bl-foot-info" id="blFootInfo">Brouillon — non publié</span>
+      <div class="bl-foot-actions">
+        <button class="btn btn-outline" onclick="closeBlogModal()">Annuler</button>
+        <button class="btn btn-primary" id="blSaveBtn" onclick="savePost()">💾 Enregistrer</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal — Confirmer suppression
+════════════════════════════════════════════ -->
+<div class="bl-overlay" id="delOverlay">
+  <div class="bl-del-box">
+    <div class="bl-del-head">
+      <h2>🗑️ Supprimer l'article</h2>
+      <button class="bl-close" onclick="closeDelModal()">✕</button>
+    </div>
+    <div class="bl-del-body">
+      Supprimer <strong id="delPostTitle"></strong> ?<br>
+      <span style="color:#DC2626;font-size:.88rem">Cette action est irréversible.</span>
+    </div>
+    <div class="bl-del-foot">
+      <button class="btn btn-outline" onclick="closeDelModal()">Annuler</button>
+      <button class="btn btn-danger"  onclick="confirmDelPost()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/blog.js"></script>
+</body>
+</html>

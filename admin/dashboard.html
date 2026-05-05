@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord – ISantas Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo"><a href="/"><img src="/images/logo.png" alt="International Santa Sport" /></a></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="active">📊 Tableau de bord</a>
+        <a href="products.html">📦 Produits</a>
+        <a href="orders.html">🧾 Commandes</a>
+        <a href="users.html">👥 Utilisateurs</a>
+        <a href="blog.html">📝 Blog</a>
+        <a href="settings.html">⚙️ Paramètres</a>
+      </nav>
+      <button class="sidebar-logout" onclick="logout()">🚪 Déconnexion</button>
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="admin-page-title">Tableau de bord</h1>
+        <span class="admin-user" id="adminUser"></span>
+      </div>
+
+      <!-- ── Stats ── -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card loading-card">Chargement…</div>
+      </div>
+
+      <!-- ── Stock faible ── -->
+      <div class="admin-section" id="lowStockSection" style="display:none;margin-bottom:28px">
+        <h2 class="admin-section-title">⚠️ Stock faible</h2>
+        <div class="table-wrap">
+          <table class="admin-table" id="lowStockTable">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Stock restant</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lowStockBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── Commandes récentes ── -->
+      <div class="admin-section">
+        <h2 class="admin-section-title">Commandes récentes</h2>
+        <div class="table-wrap">
+          <table class="admin-table" id="recentOrdersTable">
+            <thead>
+              <tr>
+                <th>N° Commande</th>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Total</th>
+                <th>Statut</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <tr><td colspan="6" class="text-center">Chargement…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="orders.html" class="btn btn-outline btn-sm mt-1">Voir toutes les commandes →</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+

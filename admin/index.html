@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion Admin – ISantas</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="/images/logo.png" alt="International Santa Sport" />
+    </div>
+    <h1 class="login-title">Panneau d'administration</h1>
+    <p class="login-sub">Connectez-vous pour gérer votre boutique</p>
+
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" placeholder="admin@isantas.com" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <div id="loginError" class="alert alert-danger" style="display:none"></div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Se connecter</button>
+    </form>
+
+    <p class="login-hint">Par défaut : admin@isantas.com / admin123</p>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (localStorage.getItem('adminToken')) {
+      window.location.href = 'dashboard.html';
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const btn      = document.getElementById('loginBtn');
+      const errEl    = document.getElementById('loginError');
+      errEl.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Connexion…';
+
+      try {
+        const data = await adminFetch('/api/auth/login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ email, password }),
+        }, false);
+
+        if (data.user?.role !== 'admin') throw new Error('Accès réservé aux administrateurs');
+
+        localStorage.setItem('adminToken', data.token);
+        localStorage.setItem('adminUser',  JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        errEl.textContent    = err.message || 'Connexion échouée';
+        errEl.style.display  = 'block';
+        btn.disabled = false; btn.textContent = 'Se connecter';
+      }
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,661 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="ISantas – Équipements sportifs & maillots personnalisables" />
+  <meta property="og:description" content="Votre spécialiste en équipements sportifs : maillots personnalisables, ballons, arbitrage, textiles pour clubs et associations." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="ISantas – Équipements sportifs & maillots personnalisables" />
+  <meta name="twitter:description" content="Votre spécialiste en équipements sportifs : maillots personnalisables, ballons, arbitrage, textiles pour clubs et associations." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Votre spécialiste en équipements sportifs : maillots personnalisables, ballons, arbitrage, textiles pour clubs et associations." />
+<title>International Santa Sport – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ══════════════════════════════════════
+       HEADER : Logo + Recherche + Actions
+  ══════════════════════════════════════ -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+
+      <!-- Logo -->
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+
+      <!-- Barre de recherche -->
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <a href="devis.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Navigation principale ── -->
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="products.html?category=Maillots+nationaux">🏆 MAILLOTS CAN</a></li>
+          <li><a href="products.html?category=Ballons">⚽ BALLONS</a></li>
+          <li><a href="devis.html">DEVIS</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       BARRE D'INFO (stats)
+  ══════════════════════════════════════ -->
+  <div class="info-bar">
+    <div class="container info-bar-inner">
+      <div class="info-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span><strong>Équipements personnalisés</strong> pour clubs &amp; collectivités</span>
+      </div>
+      <div class="info-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span><strong>+500 clubs</strong> équipés au quotidien</span>
+      </div>
+      <div class="info-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <rect x="1" y="3" width="15" height="13" rx="1"/>
+          <path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        <span><strong>Livraison rapide</strong> au Cameroun &amp; en Afrique</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HERO SLIDER — CINEMATIC EDITION
+  ══════════════════════════════════════ -->
+  <section class="hero-slider" id="heroSlider">
+
+    <!-- Letterbox cut bars -->
+    <div class="hs-bars" aria-hidden="true"></div>
+
+    <!-- Slides area -->
+    <div class="hs-slides-wrap">
+
+      <!-- ── SLIDE 1 : L'Équipement des Champions ── -->
+      <article class="hs-slide">
+        <div class="hs-bg">
+          <img src="images/slider/2026sliderhpcctenuesdejoueurss031920-69ba797623d2a.webp"
+               alt="" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hs-overlay"></div>
+        <div class="hs-content">
+          <span class="hs-tag">Collection 2024</span>
+          <h2 class="hs-title">L'ÉQUIPEMENT<br>DES CHAMPIONS</h2>
+          <p class="hs-sub">Maillots officiels · Ballons · Équipements club</p>
+          <div class="hs-actions">
+            <a href="products.html" class="hs-btn hs-btn-primary">Découvrir la collection <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="devis.html" class="hs-btn hs-btn-ghost">Devis gratuit</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── SLIDE 2 : Style & Performance ── -->
+      <article class="hs-slide">
+        <div class="hs-bg">
+          <img src="images/slider/2026sliderhpcctenuesdejoueurss03768-69ba797624d9c.webp"
+               alt="" loading="lazy" />
+        </div>
+        <div class="hs-overlay"></div>
+        <div class="hs-content">
+          <span class="hs-tag">Cameroun &amp; Afrique</span>
+          <h2 class="hs-title">STYLE &amp;<br>PERFORMANCE</h2>
+          <p class="hs-sub">Sur tous les terrains africains</p>
+          <div class="hs-actions">
+            <a href="products.html?category=Textiles" class="hs-btn hs-btn-primary">Voir les textiles <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="contact.html" class="hs-btn hs-btn-ghost">Nous contacter</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── SLIDE 3 : Maillots CAN 2024 ── -->
+      <article class="hs-slide">
+        <div class="hs-bg">
+          <img src="images/slider/images.jpg" alt="" loading="lazy" />
+        </div>
+        <div class="hs-overlay"></div>
+        <div class="hs-content">
+          <span class="hs-tag">CAN 2024</span>
+          <h2 class="hs-title">MAILLOTS<br>ÉQUIPES<br>AFRICAINES</h2>
+          <p class="hs-sub">18 équipes nationales · Disponibles maintenant</p>
+          <div class="hs-actions">
+            <a href="products.html?category=Maillots+nationaux" class="hs-btn hs-btn-primary">Voir les maillots <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── SLIDE 4 : Équipez votre club ── -->
+      <article class="hs-slide">
+        <div class="hs-bg">
+          <img src="images/slider/images%20(1).jpg" alt="" loading="lazy" />
+        </div>
+        <div class="hs-overlay"></div>
+        <div class="hs-content">
+          <span class="hs-tag">Équipements club</span>
+          <h2 class="hs-title">ÉQUIPEZ<br>VOTRE CLUB</h2>
+          <p class="hs-sub">Devis personnalisé sous 24h · Tarifs dégressifs dès 10 pièces</p>
+          <div class="hs-actions">
+            <a href="devis.html" class="hs-btn hs-btn-primary">Demander un devis <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="products.html?category=%C3%89quipements+club" class="hs-btn hs-btn-ghost">Nos équipements</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── SLIDE 5 : Le sport pour tous ── -->
+      <article class="hs-slide">
+        <div class="hs-bg">
+          <img src="images/slider/sports-football-fille-attachent-ses-chaussures-dans-pratique-formation-pour-bien-etre-forme-physique-developpement-jeunes-exercice-entrainement-objectifs-enfant-ballon-football-terrain-football-pour-matc.jpg"
+               alt="" loading="lazy" />
+        </div>
+        <div class="hs-overlay"></div>
+        <div class="hs-content">
+          <span class="hs-tag">Sport &amp; Jeunesse</span>
+          <h2 class="hs-title">LE SPORT<br>POUR TOUS</h2>
+          <p class="hs-sub">Des équipements pour chaque âge et chaque niveau</p>
+          <div class="hs-actions">
+            <a href="products.html" class="hs-btn hs-btn-primary">Tous nos produits <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── Navigation arrows ── -->
+      <button class="hs-arrow hs-prev" id="hsPrev" aria-label="Slide précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="hs-arrow hs-next" id="hsNext" aria-label="Slide suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- ── Bullet navigation ── -->
+      <div class="hs-bullets" role="tablist">
+        <button class="hs-bullet" data-to="0" aria-label="Slide 1"></button>
+        <button class="hs-bullet" data-to="1" aria-label="Slide 2"></button>
+        <button class="hs-bullet" data-to="2" aria-label="Slide 3"></button>
+        <button class="hs-bullet" data-to="3" aria-label="Slide 4"></button>
+        <button class="hs-bullet" data-to="4" aria-label="Slide 5"></button>
+      </div>
+
+      <!-- ── Slide counter ── -->
+      <div class="hs-counter" aria-hidden="true">
+        <strong id="hsCounterNum">01</strong>
+        <span>/ 05</span>
+      </div>
+
+      <!-- ── Progress bar ── -->
+      <div class="hs-progress" aria-hidden="true">
+        <div class="hs-progress-fill" id="hsProgressFill"></div>
+      </div>
+
+    </div><!-- /.hs-slides-wrap -->
+
+    <!-- ── Right quick-access panel ── -->
+    <nav class="hs-panel" aria-label="Sélections rapides">
+      <a href="products.html" class="hs-panel-item">
+        <div class="hs-panel-icon">⚽</div>
+        <span class="hs-panel-label">Sélection équipement multisport</span>
+      </a>
+      <a href="products.html?category=Arbitrage" class="hs-panel-item">
+        <div class="hs-panel-icon">🏅</div>
+        <span class="hs-panel-label">Sélection arbitrage</span>
+      </a>
+      <a href="products.html?category=Textiles" class="hs-panel-item">
+        <div class="hs-panel-icon">👕</div>
+        <span class="hs-panel-label">Sélection textiles clubs</span>
+      </a>
+    </nav>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PRODUITS EN VEDETTE
+  ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Produits en vedette</h2>
+      <div class="products-grid" id="featuredProducts">
+        <div class="loading">Chargement des produits…</div>
+      </div>
+      <div class="text-center mt-2">
+        <a href="products.html" class="btn btn-outline">Voir tous les produits →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CATÉGORIES
+  ══════════════════════════════════════ -->
+  <section class="section bg-light-blue">
+    <div class="container">
+      <h2 class="section-title">Nos catégories</h2>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MAILLOTS ÉQUIPES AFRICAINES — CAN 2024
+  ══════════════════════════════════════ -->
+  <section class="section jerseys-section">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <h2 class="section-title">🏆 Maillots officiels — CAN 2024</h2>
+          <p class="page-subtitle" style="margin:0">Équipez-vous aux couleurs de votre équipe nationale africaine</p>
+        </div>
+        <a href="products.html?category=Maillots+nationaux" class="btn btn-outline">Voir tous →</a>
+      </div>
+      <div class="jerseys-carousel-wrap">
+        <button class="carousel-arrow carousel-arrow-left" onclick="scrollJerseys(-1)" aria-label="Précédent">&#8249;</button>
+        <div class="jerseys-carousel" id="jerseysCarousel"></div>
+        <button class="carousel-arrow carousel-arrow-right" onclick="scrollJerseys(1)" aria-label="Suivant">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BALLONS ADIDAS TIRO
+  ══════════════════════════════════════ -->
+  <section class="section jerseys-section bg-light-blue">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <h2 class="section-title">⚽ Ballons Adidas Tiro Club</h2>
+          <p class="page-subtitle" style="margin:0">Ballons d'entraînement homologués — du T3 au T5</p>
+        </div>
+        <a href="products.html?category=Ballons" class="btn btn-outline">Voir tous →</a>
+      </div>
+      <div class="jerseys-carousel-wrap">
+        <button class="carousel-arrow carousel-arrow-left" onclick="scrollBallons(-1)" aria-label="Précédent">&#8249;</button>
+        <div class="jerseys-carousel" id="ballonsCarousel"></div>
+        <button class="carousel-arrow carousel-arrow-right" onclick="scrollBallons(1)" aria-label="Suivant">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       POURQUOI ISANTAS
+  ══════════════════════════════════════ -->
+  <section class="section bg-dark">
+    <div class="container">
+      <h2 class="section-title text-white">Pourquoi choisir ISantas ?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🏆</span>
+          <h3>Qualité Premium</h3>
+          <p>Équipements professionnels pour tous les niveaux</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Commande rapide</h3>
+          <p>Commandez via WhatsApp en quelques secondes</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎨</span>
+          <h3>Personnalisation</h3>
+          <p>Maillots et textiles à vos couleurs de club</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌍</span>
+          <h3>Livraison Cameroun</h3>
+          <p>Livraison rapide partout au Cameroun &amp; en Afrique</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SPONSOR BAR — défilement infini
+  ══════════════════════════════════════ -->
+  <div class="sponsor-bar">
+    <div class="sponsor-bar-label">Nos partenaires &amp; équipementiers</div>
+    <div class="sponsor-track-wrap">
+      <div class="sponsor-track">
+        <!-- set A -->
+        <span class="sponsor-item"><img src="images/sponsor/IMG_5773.jpeg"                    alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/images.png"                        alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement.jpg"     alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement.png"     alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(1).jpg" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(1).png" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(2).png" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(3).png" alt="Partenaire" /></span>
+        <!-- set B — duplicate for seamless loop -->
+        <span class="sponsor-item"><img src="images/sponsor/IMG_5773.jpeg"                    alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/images.png"                        alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement.jpg"     alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement.png"     alt="Partenaire"  /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(1).jpg" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(1).png" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(2).png" alt="Partenaire" /></span>
+        <span class="sponsor-item"><img src="images/sponsor/t%C3%A9l%C3%A9chargement%20(3).png" alt="Partenaire" /></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer injected by footer.js -->
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function toggleNav() { document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch() {
+      const q = document.getElementById('searchBar').value.trim();
+      if (q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    /* ── Carousel maillots CAN 2024 ── */
+    const JERSEYS = [
+      { team:'Cameroun',        v:'home',  img:'Maillot-home-Cameroun-One-CAN-2024-.png',                                       p:25000 },
+      { team:'Cameroun',        v:'away',  img:'Maillot-away-Cameroun-One-CAN-2024-.png',                                       p:25000 },
+      { team:'Cameroun',        v:'third', img:'Maillot-third-Cameroun-One-CAN-2024-.png',                                      p:22000 },
+      { team:'Côte d\'Ivoire',  v:'home',  img:'Maillot-home-Cote-dIvoire-Puma-CAN-2024-.png',                                  p:27000 },
+      { team:'Côte d\'Ivoire',  v:'away',  img:'Maillot-away-Cote-dIvoire-Puma-CAN-2024-.png',                                  p:27000 },
+      { team:'Algérie',         v:'home',  img:'Maillot-home-Algerie-adidas-CAN-2024-.png',                                     p:26000 },
+      { team:'Algérie',         v:'away',  img:'Maillot-away-Algerie-adidas-CAN-2024-.png',                                     p:26000 },
+      { team:'Maroc',           v:'home',  img:'Maillot-domicile-Maroc-Puma-coupe-du-monde-football-Qatar-2022.png',             p:28000 },
+      { team:'Maroc',           v:'away',  img:'nouveau-maillot-extérieur-maroc-coupe-du-monde-qatar-2022-puma-football.jpg',    p:28000 },
+      { team:'Égypte',          v:'home',  img:'Maillot-home-Egypte-Puma-CAN-2024.png',                                         p:26000 },
+      { team:'Égypte',          v:'away',  img:'Maillot-away-Egypte-Puma-CAN-2024.png',                                         p:26000 },
+      { team:'Mali',            v:'home',  img:'Maillot-home-Mali-Airness-CAN-2024.png',                                         p:24000 },
+      { team:'Mali',            v:'away',  img:'Maillot-away-Mali-Airness-CAN-2024-.png',                                        p:24000 },
+      { team:'Tunisie',         v:'home',  img:'Maillot-domicile-Tunisie-Kappa-CAN-2024-.png',                                   p:24000 },
+      { team:'Tunisie',         v:'away',  img:'Maillot-exterieur-Tunisie-Kappa-CAN-2024.png',                                   p:24000 },
+      { team:'Ghana',           v:'home',  img:'Maillot-domicile-Ghana-Puma-coupe-du-monde-football-Qatar-2022.png',             p:25000 },
+      { team:'Ghana',           v:'away',  img:'Maillot-extérieur-Ghana-Puma-coupe-du-monde-football-Qatar-2022.png',            p:25000 },
+      { team:'RD Congo',        v:'home',  img:'Maillot-home-RD-Congo-Umbro-CAN-2024.png',                                       p:23000 },
+      { team:'RD Congo',        v:'away',  img:'Maillot-away-RD-Congo-Umbro-CAN-2024.png',                                       p:23000 },
+      { team:'RD Congo',        v:'third', img:'Maillot-third-RD-Congo-Umbro-CAN-2024.png',                                      p:21000 },
+      { team:'Afrique du Sud',  v:'home',  img:'Maillot-domicile-Afrique-du-Sud-Le-Coq-Sportif-CAN-2024.png',                   p:24000 },
+      { team:'Afrique du Sud',  v:'away',  img:'Maillot-away-Afrique-du-Sud-Le-Coq-Sportif-CAN-2024.png',                       p:24000 },
+      { team:'Angola',          v:'home',  img:'Maillot-home-Angola-Lacatoni-CAN-2024.png',                                      p:22000 },
+      { team:'Angola',          v:'away',  img:'Maillot-away-Angola-Lacatoni-CAN-2024.png',                                      p:22000 },
+      { team:'Angola',          v:'third', img:'Maillot-third-Angola-Lacatoni-CAN-2024.png',                                     p:20000 },
+      { team:'Burkina Faso',    v:'home',  img:'Maillot-home-Burkina-Faso-Tovio-CAN-2024-.png',                                  p:22000 },
+      { team:'Burkina Faso',    v:'away',  img:'Maillot-away-Burkina-Faso-Tovio-CAN-2024-.png',                                  p:22000 },
+      { team:'Burkina Faso',    v:'third', img:'Maillot-third-Burkina-Faso-Tovio-CAN-2024-.png',                                 p:20000 },
+      { team:'Cap-Vert',        v:'home',  img:'Maillot-home-Cap-Vert-Tempo-CAN-2024-.png',                                      p:22000 },
+      { team:'Cap-Vert',        v:'away',  img:'Maillot-away-Cap-Vert-Tempo-CAN-2024-.png',                                      p:22000 },
+      { team:'Gambie',          v:'home',  img:'Maillot-home-Gambie-Saller-CAN-2024-.png',                                       p:21000 },
+      { team:'Gambie',          v:'away',  img:'Maillot-away-Gambie-Saller-CAN-2024-.png',                                       p:21000 },
+      { team:'Mauritanie',      v:'home',  img:'Maillot-home-Mauritanie-AB-Sport-CAN-2024-.png',                                 p:21000 },
+      { team:'Mauritanie',      v:'away',  img:'Maillot-away-Mauritanie-AB-Sport-CAN-2024.png',                                  p:21000 },
+      { team:'Mozambique',      v:'home',  img:'Maillot-home-Mozambique-Lacatoni-CAN-2024-.png',                                 p:21000 },
+      { team:'Mozambique',      v:'away',  img:'Maillot-away-Mozambique-Lacatoni-CAN-2024-.png',                                 p:21000 },
+      { team:'Mozambique',      v:'third', img:'Maillot-third-Mozambique-Lacatoni-CAN-2024-.png',                                p:19000 },
+      { team:'Tanzanie',        v:'home',  img:'Maillot-home-Tanzanie-Sandaland-CAN-2024.png',                                   p:21000 },
+      { team:'Tanzanie',        v:'away',  img:'Maillot-away-Tanzanie-Sandaland-CAN-2024.png',                                   p:21000 },
+      { team:'Tanzanie',        v:'third', img:'Maillot-third-Tanzanie-Sandaland-CAN-2024.png',                                  p:19000 },
+      { team:'Zambie',          v:'home',  img:'Maillot-home-Zambie-CU-CAN-2024.png',                                            p:21000 },
+      { team:'Zambie',          v:'away',  img:'Maillot-away-Zambie-CU-CAN-2024.png',                                            p:21000 },
+      { team:'Zambie',          v:'third', img:'Maillot-third-Zambie-CU-CAN-2024.png',                                           p:19000 },
+    ];
+
+    const VL = { home:'Domicile', away:'Extérieur', third:'Third' };
+    const VC = { home:'jersey-badge-home', away:'jersey-badge-away', third:'jersey-badge-third' };
+
+    function renderJerseys() {
+      const c = document.getElementById('jerseysCarousel');
+      if (!c) return;
+      c.innerHTML = JERSEYS.map((j, i) => `
+        <div class="jersey-card">
+          <div class="jersey-card-img">
+            <img src="images/Maillot/${j.img}" alt="Maillot ${j.team} ${VL[j.v]}" loading="lazy" />
+          </div>
+          <div class="jersey-card-body">
+            <span class="jersey-badge ${VC[j.v]}">${VL[j.v]}</span>
+            <div class="jersey-card-team">${j.team}</div>
+            <div class="jersey-card-price">${formatPrice(j.p)}</div>
+            <button class="jersey-card-btn" onclick="addJerseyToCart(${i})">🛒 Ajouter au panier</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function scrollJerseys(dir) {
+      document.getElementById('jerseysCarousel').scrollBy({ left: dir * 630, behavior: 'smooth' });
+    }
+
+    function addJerseyToCart(i) {
+      const j = JERSEYS[i];
+      addToCart({ _id: 'jersey-' + i, name: 'Maillot ' + j.team + ' — ' + VL[j.v], price: j.p, image: 'images/Maillot/' + j.img });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderJerseys);
+
+    /* ── Carousel ballons Adidas Tiro ── */
+    const BALLONS = [
+      { name:'Adidas Tiro Club', label:'Taille 3',       img:'ballon-adidas-tiro-club-t3.jpg',              bc:'ballon-t3',  p:9500  },
+      { name:'Adidas Tiro Club', label:'Taille 4 Rose',  img:'ballon-adidas-tiro-club-t4-rose.jpg',          bc:'ballon-t4',  p:11500 },
+      { name:'Adidas Tiro Club', label:'Taille 5 Bleu',  img:'ballon-adidas-tiro-club-t5-bleu.jpg',          bc:'ballon-t5',  p:13500 },
+      { name:'Adidas Tiro Club', label:'Taille 5 Noir',  img:'ballon-adidas-tiro-club-t5-noir.jpg',          bc:'ballon-t5',  p:13500 },
+      { name:'Lot ×20 Tiro T4',  label:'Lot × 20',       img:'lot-20-ballons-t4-adidas-tiro-vert-fluo.jpg',  bc:'ballon-lot', p:195000 },
+    ];
+
+    function renderBallons() {
+      const c = document.getElementById('ballonsCarousel');
+      if (!c) return;
+      c.innerHTML = BALLONS.map((b, i) => `
+        <div class="jersey-card">
+          <div class="jersey-card-img" style="background:linear-gradient(150deg,#e8f5e9 0%,#c8e6c9 100%)">
+            <img src="images/ballons/${b.img}" alt="${b.name} ${b.label}" loading="lazy" />
+          </div>
+          <div class="jersey-card-body">
+            <span class="jersey-badge jersey-badge-${b.bc}">${b.label}</span>
+            <div class="jersey-card-team">${b.name}</div>
+            <div class="jersey-card-price">${formatPrice(b.p)}</div>
+            <button class="jersey-card-btn" onclick="addBallonToCart(${i})">🛒 Ajouter au panier</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function scrollBallons(dir) {
+      document.getElementById('ballonsCarousel').scrollBy({ left: dir * 630, behavior: 'smooth' });
+    }
+
+    function addBallonToCart(i) {
+      const b = BALLONS[i];
+      addToCart({ _id: 'ballon-' + i, name: b.name + ' — ' + b.label, price: b.p, image: 'images/ballons/' + b.img });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderBallons);
+  </script>
+
+  <!-- GSAP — animations cinématiques du slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+  /* ═══════════════════════════════════════════════
+     HERO SLIDER — CINEMATIC EDITION
+  ═══════════════════════════════════════════════ */
+  (function () {
+    var DELAY  = 5800;
+    var slider = document.getElementById('heroSlider');
+    if (!slider) return;
+    var slides  = slider.querySelectorAll('.hs-slide');
+    var bullets = slider.querySelectorAll('.hs-bullet');
+    var fill    = document.getElementById('hsProgressFill');
+    var numEl   = document.getElementById('hsCounterNum');
+    var N = slides.length, cur = 0, busy = false, timer = null;
+    if (!N) return;
+
+    gsap.set(slides, { opacity: 0 });
+
+    function slideIn(s) {
+      var bg  = s.querySelector('.hs-bg');
+      var els = s.querySelectorAll('.hs-tag,.hs-title,.hs-sub,.hs-actions');
+      gsap.set(bg,  { scale: 1.1 });
+      gsap.set(els, { y: 58, opacity: 0 });
+      gsap.to(s,   { opacity: 1, duration: 1.1, ease: 'power2.inOut' });
+      gsap.to(bg,  { scale: 1,   duration: DELAY / 900, ease: 'none' });
+      gsap.to(els, { y: 0, opacity: 1, stagger: .13, duration: .88, delay: .38, ease: 'power3.out' });
+    }
+
+    function slideOut(s) {
+      var bg  = s.querySelector('.hs-bg');
+      var els = s.querySelectorAll('.hs-tag,.hs-title,.hs-sub,.hs-actions');
+      gsap.to(s,   { opacity: 0,     duration: .9,  ease: 'power2.inOut' });
+      gsap.to(bg,  { scale: 1.05,    duration: .9,  ease: 'power2.inOut' });
+      gsap.to(els, { y: -18, opacity: 0, stagger: .05, duration: .42, ease: 'power2.in' });
+    }
+
+    function runProgress() {
+      if (!fill) return;
+      gsap.killTweensOf(fill);
+      gsap.set(fill, { width: '0%' });
+      gsap.to(fill, { width: '100%', duration: DELAY / 1000, ease: 'none' });
+    }
+
+    function updateUI(i) {
+      bullets.forEach(function(b, k) { b.classList.toggle('hs-bullet-active', k === i); });
+      if (numEl) numEl.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    }
+
+    function goTo(next) {
+      if (busy) return;
+      next = ((next % N) + N) % N;
+      if (next === cur) return;
+      busy = true;
+      var prev = cur;
+      cur = next;
+      slider.classList.add('hs-cutting');
+      setTimeout(function () { slider.classList.remove('hs-cutting'); }, 660);
+      slideOut(slides[prev]);
+      slides[prev].classList.remove('hs-active');
+      setTimeout(function () {
+        slides[cur].classList.add('hs-active');
+        slideIn(slides[cur]);
+        updateUI(cur);
+        runProgress();
+        busy = false;
+      }, 260);
+      clearTimeout(timer);
+      timer = setTimeout(function () { goTo(cur + 1); }, DELAY);
+    }
+
+    /* Init */
+    slides[0].classList.add('hs-active');
+    slideIn(slides[0]);
+    updateUI(0);
+    runProgress();
+    timer = setTimeout(function () { goTo(1); }, DELAY);
+
+    /* Arrows */
+    document.getElementById('hsPrev').addEventListener('click', function () { clearTimeout(timer); goTo(cur - 1); });
+    document.getElementById('hsNext').addEventListener('click', function () { clearTimeout(timer); goTo(cur + 1); });
+
+    /* Bullets */
+    bullets.forEach(function (b, i) {
+      b.addEventListener('click', function () { clearTimeout(timer); goTo(i); });
+    });
+
+    /* Touch swipe */
+    var tx = 0;
+    slider.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 48) { clearTimeout(timer); goTo(dx < 0 ? cur + 1 : cur - 1); }
+    }, { passive: true });
+
+    /* Pause on hover */
+    slider.addEventListener('mouseenter', function () {
+      clearTimeout(timer);
+      if (fill) gsap.killTweensOf(fill);
+    });
+    slider.addEventListener('mouseleave', function () {
+      runProgress();
+      timer = setTimeout(function () { goTo(cur + 1); }, DELAY);
+    });
+
+    /* Keyboard */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft')  { clearTimeout(timer); goTo(cur - 1); }
+      if (e.key === 'ArrowRight') { clearTimeout(timer); goTo(cur + 1); }
+    });
+  })();
+  </script>
+</body>
+</html>
+
+

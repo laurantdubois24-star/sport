@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="Blog & Conseils – ISantas" />
+  <meta property="og:description" content="Actualités sportives, guides d'achat et conseils pour bien équiper votre club : maillots, ballons, arbitrage et personnalisation." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/blog.html" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Blog & Conseils – ISantas" />
+  <meta name="twitter:description" content="Actualités sportives, guides d'achat et conseils pour bien équiper votre club : maillots, ballons, arbitrage et personnalisation." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Actualités sportives, guides d'achat et conseils pour bien équiper votre club : maillots, ballons, arbitrage et personnalisation." />
+<title>Blog / Conseils – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="devis.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="devis.html">DEVIS</a></li>
+          <li><a href="blog.html" class="active">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── Contenu ── -->
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title">Blog &amp; Conseils</h1>
+      <p class="page-subtitle">Actualités, guides d'achat et conseils pour équiper votre club au mieux.</p>
+
+      <!-- Catégories blog -->
+      <div class="blog-cats">
+        <button class="blog-cat active" onclick="filterBlog('all', this)">Tous</button>
+        <button class="blog-cat" onclick="filterBlog('equip', this)">Équipement</button>
+        <button class="blog-cat" onclick="filterBlog('perso', this)">Personnalisation</button>
+        <button class="blog-cat" onclick="filterBlog('conseils', this)">Conseils</button>
+        <button class="blog-cat" onclick="filterBlog('actu', this)">Actualités</button>
+      </div>
+
+      <!-- Grille articles -->
+      <div class="blog-grid" id="blogGrid">
+
+        <article class="blog-card" data-cat="equip">
+          <div class="blog-card-img" style="background:#1F7FA3"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Équipement</span>
+            <h3>Comment bien choisir les maillots de votre club ?</h3>
+            <p>Matières, coupe, homologation… Tout ce qu'il faut savoir avant de commander vos tenues de match.</p>
+            <div class="blog-meta">
+              <span>15 janv. 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="perso">
+          <div class="blog-card-img" style="background:#2FA4C7"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Personnalisation</span>
+            <h3>Flocage, broderie ou impression : quelle technique choisir ?</h3>
+            <p>Comparatif des techniques de personnalisation selon votre budget et le type de textile.</p>
+            <div class="blog-meta">
+              <span>2 févr. 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="conseils">
+          <div class="blog-card-img" style="background:#0D2B3E"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Conseils</span>
+            <h3>Kit d'arbitrage complet : ce que prévoit la réglementation</h3>
+            <p>Guide complet pour équiper vos arbitres selon les normes officielles de chaque fédération.</p>
+            <div class="blog-meta">
+              <span>18 févr. 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="equip">
+          <div class="blog-card-img" style="background:#6EC1D6"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Équipement</span>
+            <h3>Ballon d'entraînement vs ballon de match : les différences</h3>
+            <p>Choisir le bon ballon selon le niveau de pratique et le sport pour optimiser votre budget.</p>
+            <div class="blog-meta">
+              <span>5 mars 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="actu">
+          <div class="blog-card-img" style="background:#1F7FA3"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Actualités</span>
+            <h3>ISantas partenaire officiel de 3 nouvelles ligues régionales</h3>
+            <p>Nous sommes fiers d'annoncer de nouveaux partenariats avec des ligues sportives régionales.</p>
+            <div class="blog-meta">
+              <span>20 mars 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="conseils">
+          <div class="blog-card-img" style="background:#2FA4C7"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Conseils</span>
+            <h3>Comment organiser la commande groupée pour votre club ?</h3>
+            <p>Étapes, délais, tailles… Notre guide pratique pour une commande club sans prise de tête.</p>
+            <div class="blog-meta">
+              <span>8 avr. 2025</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="blog-cta">
+        <p>Vous avez un projet d'équipement ?</p>
+        <a href="devis.html" class="btn btn-primary">Demander un devis gratuit</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch(){
+      const q = document.getElementById('searchBar').value.trim();
+      if(q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    const CAT_MAP = {
+      'Équipement':      'equip',
+      'Personnalisation':'perso',
+      'Conseils':        'conseils',
+      'Actualités':      'actu',
+      'CAN 2024':        'can',
+      'Partenariats':    'actu',
+    };
+    const CAT_COLORS = {
+      'Actualités':      '#1F7FA3',
+      'Équipement':      '#2FA4C7',
+      'Personnalisation':'#6EC1D6',
+      'Conseils':        '#0D2B3E',
+      'CAN 2024':        '#e67e22',
+      'Partenariats':    '#16A34A',
+    };
+
+    function blogCardHTML(p) {
+      const color = CAT_COLORS[p.category] || '#2FA4C7';
+      const datCat = CAT_MAP[p.category] || 'actu';
+      const date = new Date(p.created_at).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+      return `
+        <article class="blog-card" data-cat="${datCat}">
+          ${p.image
+            ? `<div class="blog-card-img" style="background:#f0f0f0"><img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover" /></div>`
+            : `<div class="blog-card-img" style="background:${color}"></div>`}
+          <div class="blog-card-body">
+            <span class="blog-tag">${p.category}</span>
+            <h3>${p.title}</h3>
+            <p>${p.excerpt || ''}</p>
+            <div class="blog-meta">
+              <span>${date}</span>
+              <a href="#" class="blog-read">Lire l'article →</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    async function loadBlogPosts() {
+      try {
+        const posts = await apiFetch('/blog');
+        if (!posts.length) return;
+        const grid = document.getElementById('blogGrid');
+        if (grid) grid.innerHTML = posts.map(blogCardHTML).join('');
+        // rebuild category filter buttons
+        const cats = [...new Set(posts.map(p => p.category).filter(Boolean))];
+        const catsBar = document.querySelector('.blog-cats');
+        if (catsBar && cats.length) {
+          const extras = cats.map(c =>
+            `<button class="blog-cat" onclick="filterBlog('${CAT_MAP[c]||'actu'}',this)">${c}</button>`
+          ).join('');
+          catsBar.innerHTML = `<button class="blog-cat active" onclick="filterBlog('all',this)">Tous</button>${extras}`;
+        }
+      } catch { /* garder le contenu statique */ }
+    }
+
+    function filterBlog(cat, btn) {
+      document.querySelectorAll('.blog-cat').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.blog-card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadBlogPosts);
+  </script>
+</body>
+</html>
+
+

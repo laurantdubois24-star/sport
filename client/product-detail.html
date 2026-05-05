@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="product" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="Détail Produit – ISantas" />
+  <meta property="og:description" content="Découvrez les caractéristiques de nos équipements sportifs de qualité. Livraison rapide et personnalisation disponible." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/product-detail.html" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Détail Produit – ISantas" />
+  <meta name="twitter:description" content="Découvrez les caractéristiques de nos équipements sportifs de qualité. Livraison rapide et personnalisation disponible." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Découvrez les caractéristiques de nos équipements sportifs de qualité. Livraison rapide et personnalisation disponible." />
+<title>Produit – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="devis.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Connexion</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="devis.html">DEVIS</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── Contenu ── -->
+  <main class="section">
+    <div class="container">
+      <a href="products.html" class="back-link">← Retour aux produits</a>
+      <div id="productDetail" class="product-detail-wrap">
+        <div class="loading">Chargement du produit…</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script>
+    function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch(){
+      const q = document.getElementById('searchBar').value.trim();
+      if(q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+  </script>
+</body>
+</html>
+
+

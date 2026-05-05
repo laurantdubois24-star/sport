@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="ISantas – International Santa Sport" />
+  <meta property="og:title"       content="Mon Compte – ISantas" />
+  <meta property="og:description" content="Gérez votre compte ISantas : historique de commandes, informations personnelles et préférences." />
+  <meta property="og:image"       content="https://isantas.com/images/logo.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url"         content="https://isantas.com/account.html" />
+  <meta property="og:locale"      content="fr_FR" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Mon Compte – ISantas" />
+  <meta name="twitter:description" content="Gérez votre compte ISantas : historique de commandes, informations personnelles et préférences." />
+  <meta name="twitter:image"       content="https://isantas.com/images/logo.png" />
+  <!-- SEO -->
+  <meta name="description" content="Gérez votre compte ISantas : historique de commandes, informations personnelles et préférences." />
+<title>Mon compte – ISantas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;<span class="hamburger-text"> Menu</span></button>
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="International Santa Sport" class="logo-img" />
+      </a>
+      <div class="header-search">
+        <input type="text" id="searchBar" placeholder="Rechercher un produit, une marque…"
+               onkeyup="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="search-btn" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="devis.html" class="header-action">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+          </svg>
+          <span>Devis</span>
+        </a>
+        <a href="account.html" class="header-action" style="color:var(--primary)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Mon compte</span>
+        </a>
+        <a href="cart.html" class="header-action">
+          <div style="position:relative;display:inline-flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container">
+        <ul class="nav-menu">
+          <li><a href="products.html">NOS PRODUITS</a></li>
+          <li><a href="products.html?category=%C3%89quipements+club">ÉQUIPEMENTS CLUB</a></li>
+          <li><a href="products.html?category=Textiles">TEXTILES</a></li>
+          <li><a href="products.html?category=Arbitrage">ARBITRAGE</a></li>
+          <li><a href="products.html?category=Entra%C3%AEnement">ENTRAÎNEMENT</a></li>
+          <li><a href="products.html?category=Accessoires">ACCESSOIRES</a></li>
+          <li class="nav-promo"><a href="products.html?category=Promotions">🔥 PROMOTIONS</a></li>
+          <li><a href="devis.html">DEVIS</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+          <li class="nav-account"><a href="account.html" class="active">👤 MON COMPTE</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── Contenu ── -->
+  <main class="section">
+    <div class="container">
+
+      <!-- Vue connexion (affichée par défaut) -->
+      <div id="loginView">
+        <h1 class="page-title">Mon compte</h1>
+        <div class="account-split">
+
+          <!-- Connexion -->
+          <div class="account-box">
+            <h2>Se connecter</h2>
+            <form id="loginForm" class="checkout-form" onsubmit="doLogin(event)">
+              <div class="form-group">
+                <label for="lEmail">Email *</label>
+                <input type="email" id="lEmail" placeholder="jean@exemple.com" required />
+              </div>
+              <div class="form-group">
+                <label for="lPass">Mot de passe *</label>
+                <input type="password" id="lPass" placeholder="••••••••" required />
+              </div>
+              <div id="loginError" class="form-error" style="display:none"></div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Se connecter</button>
+            </form>
+            <p class="checkout-note" style="margin-top:12px">
+              Vous êtes administrateur ?
+              <a href="/admin/" style="color:var(--primary)">Accéder au panel admin →</a>
+            </p>
+          </div>
+
+          <!-- Inscription -->
+          <div class="account-box">
+            <h2>Créer un compte</h2>
+            <form id="registerForm" class="checkout-form" onsubmit="doRegister(event)">
+              <div class="form-group">
+                <label for="rName">Nom complet *</label>
+                <input type="text" id="rName" placeholder="Jean Dupont" required />
+              </div>
+              <div class="form-group">
+                <label for="rEmail">Email *</label>
+                <input type="email" id="rEmail" placeholder="jean@exemple.com" required />
+              </div>
+              <div class="form-group">
+                <label for="rPass">Mot de passe *</label>
+                <input type="password" id="rPass" placeholder="Minimum 8 caractères" minlength="8" required />
+              </div>
+              <div id="registerError" class="form-error" style="display:none"></div>
+              <div id="registerOk" class="form-success" style="display:none"></div>
+              <button type="submit" class="btn btn-outline btn-block btn-lg">Créer mon compte</button>
+            </form>
+            <p class="checkout-note" style="margin-top:12px">
+              En créant un compte, vous pourrez suivre vos commandes et accéder à vos devis.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Vue connecté (masquée par défaut) -->
+      <div id="accountView" style="display:none">
+        <div class="account-header">
+          <h1 class="page-title" id="welcomeMsg">Bonjour !</h1>
+          <button class="btn btn-outline btn-sm" onclick="doLogout()">Se déconnecter</button>
+        </div>
+
+        <div class="account-tabs">
+          <button class="account-tab active" onclick="showTab('orders', this)">Mes commandes</button>
+          <button class="account-tab" onclick="showTab('profile', this)">Mon profil</button>
+        </div>
+
+        <!-- Onglet commandes -->
+        <div id="tab-orders" class="account-tab-content">
+          <div id="ordersList" class="orders-list">
+            <p class="text-muted">Chargement de vos commandes…</p>
+          </div>
+        </div>
+
+        <!-- Onglet profil -->
+        <div id="tab-profile" class="account-tab-content" style="display:none">
+          <div class="account-box" style="max-width:480px">
+            <h2>Modifier mon profil</h2>
+            <form id="profileForm" class="checkout-form" onsubmit="saveProfile(event)">
+              <div class="form-group">
+                <label for="pName">Nom complet</label>
+                <input type="text" id="pName" />
+              </div>
+              <div class="form-group">
+                <label for="pEmail">Email</label>
+                <input type="email" id="pEmail" readonly style="background:#f5f5f5;cursor:not-allowed" />
+              </div>
+              <div class="form-group">
+                <label for="pPhone">Téléphone / WhatsApp</label>
+                <input type="tel" id="pPhone" placeholder="+33 6 12 34 56 78" />
+              </div>
+              <div id="profileMsg" class="form-success" style="display:none"></div>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+    function doSearch(){
+      const q = document.getElementById('searchBar').value.trim();
+      if(q) window.location.href = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    const TOKEN_KEY = 'isantas_token';
+    const USER_KEY  = 'isantas_user';
+
+    function showToast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + (ok ? 'toast-success' : 'toast-error') + ' show';
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.account-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.account-tab-content').forEach(c => c.style.display = 'none');
+      btn.classList.add('active');
+      document.getElementById('tab-' + name).style.display = '';
+      if (name === 'orders') loadOrders();
+    }
+
+    function initView() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      const user  = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+      if (token && user) {
+        document.getElementById('loginView').style.display  = 'none';
+        document.getElementById('accountView').style.display = '';
+        document.getElementById('welcomeMsg').textContent = 'Bonjour, ' + (user.name || user.email) + ' !';
+        document.getElementById('pName').value  = user.name  || '';
+        document.getElementById('pEmail').value = user.email || '';
+        document.getElementById('pPhone').value = user.phone || '';
+        loadOrders();
+      }
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+      try {
+        const res = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('lEmail').value,
+            password: document.getElementById('lPass').value
+          })
+        });
+        localStorage.setItem(TOKEN_KEY, res.token);
+        localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+        showToast('Connexion réussie !');
+        initView();
+      } catch(err) {
+        errEl.textContent = err.message || 'Email ou mot de passe incorrect.';
+        errEl.style.display = '';
+      }
+    }
+
+    async function doRegister(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('registerError');
+      const okEl  = document.getElementById('registerOk');
+      errEl.style.display = okEl.style.display = 'none';
+      try {
+        await apiFetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('rName').value,
+            email: document.getElementById('rEmail').value,
+            password: document.getElementById('rPass').value
+          })
+        });
+        okEl.textContent = 'Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
+        okEl.style.display = '';
+        e.target.reset();
+      } catch(err) {
+        errEl.textContent = err.message || 'Erreur lors de la création du compte.';
+        errEl.style.display = '';
+      }
+    }
+
+    function doLogout() {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      document.getElementById('loginView').style.display  = '';
+      document.getElementById('accountView').style.display = 'none';
+      showToast('Déconnexion réussie.');
+    }
+
+    async function loadOrders() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) return;
+      const el = document.getElementById('ordersList');
+      try {
+        const orders = await apiFetch('/api/orders/mine', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!orders.length) {
+          el.innerHTML = '<p class="text-muted">Vous n\'avez pas encore de commande.</p>';
+          return;
+        }
+        el.innerHTML = orders.map(o => `
+          <div class="order-row">
+            <div class="order-row-info">
+              <strong>Commande #${o._id}</strong>
+              <span class="order-date">${new Date(o.createdAt).toLocaleDateString('fr-FR')}</span>
+            </div>
+            <div class="order-row-status">
+              <span class="badge badge-${o.status}">${o.status}</span>
+              <strong>${parseFloat(o.total).toFixed(2)} €</strong>
+            </div>
+          </div>`).join('');
+      } catch(_) {
+        el.innerHTML = '<p class="text-muted">Impossible de charger les commandes.</p>';
+      }
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const token = localStorage.getItem(TOKEN_KEY);
+      const msgEl = document.getElementById('profileMsg');
+      try {
+        const updated = await apiFetch('/api/auth/profile', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({
+            name: document.getElementById('pName').value,
+            phone: document.getElementById('pPhone').value
+          })
+        });
+        const user = JSON.parse(localStorage.getItem(USER_KEY) || '{}');
+        Object.assign(user, updated);
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+        document.getElementById('welcomeMsg').textContent = 'Bonjour, ' + (user.name || user.email) + ' !';
+        msgEl.textContent = 'Profil mis à jour !';
+        msgEl.style.display = '';
+        setTimeout(() => msgEl.style.display = 'none', 3000);
+      } catch(err) {
+        showToast(err.message || 'Erreur lors de la mise à jour.', false);
+      }
+    }
+
+    initView();
+  </script>
+</body>
+</html>
+
+

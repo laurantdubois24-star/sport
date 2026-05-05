@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits – ISantas Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    /* ── Modal produit ── */
+    .pm-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pm-overlay.open { display: flex; }
+
+    .pm-box {
+      background: #fff;
+      border-radius: 12px;
+      width: min(960px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid #D0E6EF;
+      position: sticky; top: 0;
+      background: #fff; z-index: 2;
+    }
+    .pm-head h2 { font-size: 1.1rem; font-weight: 700; color: #1A2D3A; }
+    .pm-close {
+      background: none; border: none; font-size: 1.4rem;
+      cursor: pointer; color: #4A6070; line-height: 1;
+      padding: 4px 8px; border-radius: 6px;
+    }
+    .pm-close:hover { background: #f3f4f6; }
+
+    .pm-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      flex: 1;
+    }
+
+    .pm-left {
+      padding: 24px;
+      border-right: 1px solid #D0E6EF;
+    }
+    .pm-right {
+      padding: 24px;
+      background: #f8fafc;
+    }
+
+    .pm-section {
+      font-size: .7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .06em;
+      color: #4A6070; margin-bottom: 16px;
+      padding-bottom: 8px; border-bottom: 1px solid #D0E6EF;
+    }
+
+    .pm-field { margin-bottom: 16px; }
+    .pm-field label {
+      display: block; font-size: .88rem;
+      font-weight: 600; color: #1A2D3A; margin-bottom: 6px;
+    }
+    .pm-field input,
+    .pm-field textarea,
+    .pm-field select {
+      width: 100%; padding: 9px 12px;
+      border: 1.5px solid #D0E6EF; border-radius: 8px;
+      font-size: .93rem; background: #fff;
+      transition: border-color .2s;
+    }
+    .pm-field input:focus,
+    .pm-field textarea:focus { outline: none; border-color: #2FA4C7; box-shadow: 0 0 0 3px rgba(47,164,199,.15); }
+    .pm-field textarea { resize: vertical; }
+
+    .pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .pm-prefix-wrap {
+      display: flex; border: 1.5px solid #D0E6EF; border-radius: 8px; overflow: hidden;
+    }
+    .pm-prefix-wrap:focus-within { border-color: #2FA4C7; box-shadow: 0 0 0 3px rgba(47,164,199,.15); }
+    .pm-prefix {
+      padding: 9px 11px; background: #f3f4f6;
+      font-size: .8rem; font-weight: 700; color: #4A6070;
+      border-right: 1.5px solid #D0E6EF; white-space: nowrap;
+    }
+    .pm-prefix-wrap input {
+      border: none !important; box-shadow: none !important;
+      border-radius: 0 !important; flex: 1;
+    }
+
+    .pm-img-box {
+      width: 100%; aspect-ratio: 1/1;
+      border: 2px dashed #D0E6EF; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; overflow: hidden; margin-bottom: 16px;
+    }
+    .pm-img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .pm-img-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px; color: #9CA3AF;
+    }
+    .pm-img-placeholder span { font-size: 2.5rem; }
+    .pm-img-placeholder p { font-size: .8rem; margin: 0; }
+
+    .pm-hint {
+      font-size: .75rem; color: #4A6070;
+      background: #eef4fb; border-radius: 8px;
+      padding: 10px 12px; line-height: 1.6; margin-top: 12px;
+    }
+    .pm-upload-status {
+      font-size: .78rem; color: #4A6070;
+      margin-top: 4px; word-break: break-all; min-height: 18px;
+    }
+
+    .pm-foot {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 16px 24px; border-top: 1px solid #D0E6EF;
+      position: sticky; bottom: 0; background: #fff; z-index: 2;
+    }
+
+    .pm-error {
+      background: #FEE2E2; color: #991B1B;
+      border: 1px solid #FECACA; border-radius: 8px;
+      padding: 10px 14px; font-size: .88rem;
+      margin: 0 24px 12px; display: none;
+    }
+
+    @media (max-width: 700px) {
+      .pm-body { grid-template-columns: 1fr; }
+      .pm-right { border-top: 1px solid #D0E6EF; }
+      .pm-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="/"><img src="/images/logo.png" alt="ISantas" /></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Tableau de bord</a>
+      <a href="products.html" class="active">📦 Produits</a>
+      <a href="orders.html">🧾 Commandes</a>
+      <a href="users.html">👥 Utilisateurs</a>
+      <a href="blog.html">📝 Blog</a>
+      <a href="settings.html">⚙️ Paramètres</a>
+    </nav>
+    <button class="sidebar-logout" onclick="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <!-- ── Contenu principal ── -->
+  <main class="admin-main">
+
+    <div class="admin-topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 class="admin-page-title">Produits</h1>
+      <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Ajouter un produit</button>
+    </div>
+
+    <div style="padding:28px">
+
+      <!-- Barre de recherche -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Rechercher un produit…"
+               oninput="filterTable()" class="search-input" />
+      </div>
+
+      <!-- Tableau -->
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:60px">Image</th>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th>Prix (FCFA)</th>
+              <th>Stock</th>
+              <th style="width:160px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody">
+            <tr><td colspan="6" class="text-center" style="padding:32px;color:#888">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal Ajouter / Modifier un produit
+════════════════════════════════════════════ -->
+<div class="pm-overlay" id="pmOverlay">
+  <div class="pm-box" id="pmBox">
+
+    <!-- En-tête -->
+    <div class="pm-head">
+      <h2 id="pmTitle">Ajouter un produit</h2>
+      <button class="pm-close" onclick="closeProductModal()">✕</button>
+    </div>
+
+    <!-- Corps : 2 colonnes -->
+    <div class="pm-body">
+
+      <!-- Colonne gauche -->
+      <div class="pm-left">
+        <div class="pm-section">Informations générales</div>
+
+        <div class="pm-field">
+          <label>Nom du produit *</label>
+          <input type="text" id="pmName" required placeholder="ex. Maillot football personnalisable" />
+        </div>
+
+        <div class="pm-field">
+          <label>Catégorie</label>
+          <input type="text" id="pmCategory" list="pmCatList" placeholder="Choisir ou saisir…" />
+          <datalist id="pmCatList">
+            <option value="Textiles">
+            <option value="Équipements club">
+            <option value="Arbitrage">
+            <option value="Entraînement">
+            <option value="Accessoires">
+            <option value="Promotions">
+            <option value="Maillots nationaux">
+            <option value="Ballons">
+            <option value="Football">
+            <option value="Basketball">
+            <option value="Handball">
+            <option value="Volleyball">
+            <option value="Rugby">
+            <option value="Tennis">
+            <option value="Athlétisme">
+            <option value="Natation">
+            <option value="Arts martiaux">
+          </datalist>
+        </div>
+
+        <div class="pm-row">
+          <div class="pm-field">
+            <label>Prix (FCFA) *</label>
+            <div class="pm-prefix-wrap">
+              <span class="pm-prefix">FCFA</span>
+              <input type="number" id="pmPrice" min="0" step="1" required placeholder="25000" />
+            </div>
+          </div>
+          <div class="pm-field">
+            <label>Stock</label>
+            <input type="number" id="pmStock" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="pm-section" style="margin-top:4px">Description</div>
+        <div class="pm-field">
+          <textarea id="pmDesc" rows="5"
+            placeholder="Décrivez le produit : matière, taille, personnalisation…"></textarea>
+        </div>
+      </div>
+
+      <!-- Colonne droite : image -->
+      <div class="pm-right">
+        <div class="pm-section">Image du produit</div>
+
+        <div class="pm-img-box" id="pmImgBox">
+          <img id="pmImgPreview" src="" alt="" style="display:none" />
+          <div class="pm-img-placeholder" id="pmImgPlaceholder">
+            <span>🏅</span>
+            <p>Aucune image</p>
+          </div>
+        </div>
+
+        <div class="pm-field">
+          <label>Téléverser une image</label>
+          <input type="file" id="pmFile" accept="image/*" onchange="pmUpload(this)" />
+        </div>
+
+        <div class="pm-field">
+          <label>Ou coller une URL</label>
+          <input type="text" id="pmUrl" placeholder="https://… ou /images/produit.jpg"
+                 oninput="pmSetUrl(this.value)" />
+        </div>
+
+        <div class="pm-upload-status" id="pmUploadStatus"></div>
+
+        <div class="pm-hint">
+          <strong>Formats :</strong> JPG, PNG, WebP<br>
+          <strong>Taille recommandée :</strong> 800 × 800 px
+        </div>
+      </div>
+    </div>
+
+    <!-- Erreur -->
+    <div class="pm-error" id="pmError"></div>
+
+    <!-- Pied -->
+    <div class="pm-foot">
+      <button type="button" class="btn btn-outline" onclick="closeProductModal()">Annuler</button>
+      <button type="button" class="btn btn-primary" id="pmSaveBtn" onclick="saveProduct()">💾 Enregistrer</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal Confirmer suppression
+════════════════════════════════════════════ -->
+<div class="pm-overlay" id="delOverlay">
+  <div class="pm-box" style="max-width:420px">
+    <div class="pm-head">
+      <h2>Confirmer la suppression</h2>
+      <button class="pm-close" onclick="closeDelModal()">✕</button>
+    </div>
+    <div style="padding:20px 24px">
+      Supprimer le produit <strong id="delName"></strong> ?
+      Cette action est irréversible.
+    </div>
+    <div class="pm-foot">
+      <button class="btn btn-outline" onclick="closeDelModal()">Annuler</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>
+

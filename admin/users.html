@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilisateurs – ISantas Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    /* ── Overlay générique ── */
+    .um-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.52);
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .um-overlay.open { display: flex; }
+
+    /* ── Boîte modale ── */
+    .um-box {
+      background: #fff;
+      border-radius: 14px;
+      width: min(480px, 100%);
+      box-shadow: 0 12px 48px rgba(0,0,0,.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+    }
+
+    .um-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px;
+      background: #0D2B3E; color: #fff;
+      flex-shrink: 0;
+    }
+    .um-head h2 { font-size: 1.05rem; font-weight: 700; }
+    .um-close {
+      background: rgba(255,255,255,.15); border: none;
+      color: #fff; font-size: 1.1rem; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .um-close:hover { background: rgba(255,255,255,.3); }
+
+    .um-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Avatar preview */
+    .um-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, #2FA4C7, #0D2B3E);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 800; color: #fff;
+      margin: 0 auto 20px;
+      text-transform: uppercase;
+    }
+
+    /* Champs */
+    .um-field { margin-bottom: 16px; }
+    .um-field label {
+      display: block; font-size: .88rem;
+      font-weight: 600; color: #1A2D3A; margin-bottom: 6px;
+    }
+    .um-field input,
+    .um-field select {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid #D0E6EF; border-radius: 8px;
+      font-size: .93rem; background: #fff;
+      transition: border-color .2s;
+    }
+    .um-field input:focus,
+    .um-field select:focus {
+      outline: none; border-color: #2FA4C7;
+      box-shadow: 0 0 0 3px rgba(47,164,199,.15);
+    }
+    .um-field small { display: block; margin-top: 5px; font-size: .8rem; color: #4A6070; }
+
+    /* Séparateur rôle */
+    .um-role-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .um-role-card {
+      border: 2px solid #D0E6EF; border-radius: 10px;
+      padding: 12px; cursor: pointer; text-align: center;
+      transition: all .2s;
+    }
+    .um-role-card:hover { border-color: #2FA4C7; }
+    .um-role-card.selected { border-color: #2FA4C7; background: #EFF9FD; }
+    .um-role-card .rc-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    .um-role-card .rc-label { font-size: .82rem; font-weight: 700; color: #1A2D3A; }
+    .um-role-card .rc-desc  { font-size: .72rem; color: #4A6070; margin-top: 2px; }
+
+    /* Erreur */
+    .um-error {
+      background: #FEE2E2; color: #991B1B;
+      border: 1px solid #FECACA; border-radius: 8px;
+      padding: 10px 14px; font-size: .88rem;
+      margin-bottom: 12px; display: none;
+    }
+
+    /* Pied */
+    .um-foot {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 16px 24px; border-top: 1px solid #D0E6EF;
+      background: #f8fafc; flex-shrink: 0;
+    }
+
+    /* ── Boîte suppression ── */
+    .um-del-box {
+      background: #fff; border-radius: 14px;
+      width: min(400px, 100%);
+      box-shadow: 0 12px 48px rgba(0,0,0,.28);
+      overflow: hidden;
+    }
+    .um-del-head {
+      padding: 18px 24px; background: #DC2626; color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .um-del-head h2 { font-size: 1rem; font-weight: 700; }
+    .um-del-body { padding: 20px 24px; font-size: .95rem; color: #1A2D3A; line-height: 1.6; }
+    .um-del-foot {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 14px 24px; border-top: 1px solid #D0E6EF; background: #f8fafc;
+    }
+
+    /* ── Tableau ── */
+    .user-avatar-sm {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #2FA4C7, #0D2B3E);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 800; color: #fff;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .user-cell { display: flex; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="/"><img src="/images/logo.png" alt="ISantas" /></a></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Tableau de bord</a>
+      <a href="products.html">📦 Produits</a>
+      <a href="orders.html">🧾 Commandes</a>
+      <a href="users.html" class="active">👥 Utilisateurs</a>
+      <a href="blog.html">📝 Blog</a>
+      <a href="settings.html">⚙️ Paramètres</a>
+    </nav>
+    <button class="sidebar-logout" onclick="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 class="admin-page-title">Utilisateurs</h1>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span id="userCount" style="font-size:.88rem;color:#4A6070"></span>
+        <button class="btn btn-primary btn-sm" onclick="openUserModal()">+ Ajouter</button>
+      </div>
+    </div>
+
+    <div style="padding:24px 28px">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Rechercher par nom ou email…"
+               oninput="filterTable()" class="search-input" />
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Utilisateur</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Inscrit le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody">
+            <tr><td colspan="5" class="text-center" style="padding:32px;color:#888">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal — Ajouter / Modifier utilisateur
+════════════════════════════════════════════ -->
+<div class="um-overlay" id="umOverlay">
+  <div class="um-box">
+
+    <div class="um-head">
+      <h2 id="umTitle">Ajouter un utilisateur</h2>
+      <button class="um-close" onclick="closeUserModal()">✕</button>
+    </div>
+
+    <div class="um-body">
+
+      <!-- Avatar initiales -->
+      <div class="um-avatar" id="umAvatar">?</div>
+
+      <div class="um-field">
+        <label>Nom complet *</label>
+        <input type="text" id="uName" placeholder="Jean Dupont"
+               oninput="updateAvatar(this.value)" required />
+      </div>
+
+      <div class="um-field">
+        <label>Adresse email *</label>
+        <input type="email" id="uEmail" placeholder="jean@exemple.com" required />
+      </div>
+
+      <div class="um-field">
+        <label id="uPwdLabel">Mot de passe *</label>
+        <input type="password" id="uPassword" placeholder="••••••••" autocomplete="new-password" />
+        <small id="uPwdHint" style="display:none">Laisser vide pour conserver le mot de passe actuel</small>
+      </div>
+
+      <div style="margin-bottom:6px;font-size:.88rem;font-weight:600;color:#1A2D3A">Rôle</div>
+      <div class="um-role-row">
+        <div class="um-role-card selected" id="roleCardUser" onclick="selectRole('user')">
+          <div class="rc-icon">👤</div>
+          <div class="rc-label">Client</div>
+          <div class="rc-desc">Accès boutique uniquement</div>
+        </div>
+        <div class="um-role-card" id="roleCardAdmin" onclick="selectRole('admin')">
+          <div class="rc-icon">🛡️</div>
+          <div class="rc-label">Administrateur</div>
+          <div class="rc-desc">Accès complet au panel</div>
+        </div>
+      </div>
+      <input type="hidden" id="uRole" value="user" />
+
+      <div class="um-error" id="umError"></div>
+    </div>
+
+    <div class="um-foot">
+      <button class="btn btn-outline" onclick="closeUserModal()">Annuler</button>
+      <button class="btn btn-primary" id="umSaveBtn" onclick="saveUser()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Modal — Confirmer suppression
+════════════════════════════════════════════ -->
+<div class="um-overlay" id="delOverlay">
+  <div class="um-del-box">
+    <div class="um-del-head">
+      <h2>🗑️ Supprimer l'utilisateur</h2>
+      <button class="um-close" onclick="closeDelModal()">✕</button>
+    </div>
+    <div class="um-del-body">
+      Supprimer le compte de <strong id="delUserName"></strong> ?<br>
+      <span style="color:#DC2626;font-size:.88rem">Cette action est irréversible.</span>
+    </div>
+    <div class="um-del-foot">
+      <button class="btn btn-outline" onclick="closeDelModal()">Annuler</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/users.js"></script>
+</body>
+</html>

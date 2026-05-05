@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Fond carré arrondi bleu foncé -->
+  <rect width="64" height="64" rx="14" fill="#0D2B3E"/>
+
+  <!-- Bande accent bleue en bas -->
+  <rect x="0" y="46" width="64" height="18" rx="0" fill="#2FA4C7"/>
+  <rect x="0" y="46" width="64" height="18" rx="0" fill="#2FA4C7"/>
+  <!-- arrondir uniquement les coins bas -->
+  <path d="M0 46 h64 v4 a10 10 0 0 1-10 10 H10 a10 10 0 0 1-10-10 V46z" fill="#2FA4C7"/>
+
+  <!-- Texte IS centré -->
+  <text
+    x="32" y="42"
+    font-family="'Segoe UI', Arial Black, sans-serif"
+    font-weight="900"
+    font-size="34"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    letter-spacing="-1">IS</text>
+
+  <!-- Petite balle décorative -->
+  <circle cx="52" cy="13" r="7" fill="#2FA4C7"/>
+  <line x1="52" y1="6"  x2="52" y2="20" stroke="#0D2B3E" stroke-width="1.2"/>
+  <line x1="45" y1="13" x2="59" y2="13" stroke="#0D2B3E" stroke-width="1.2"/>
+</svg>
